@@ -1,0 +1,58 @@
+{
+  "normal": {
+    "wake": "06:30",
+    "breakfast_start": "07:00", "breakfast_end": "07:30",
+    "lunch_start": "12:00", "lunch_end": "12:30",
+    "dinner_start": "18:30", "dinner_end": "19:15",
+    "baseline": 105, "noise": 2, "meal_rise": 40,
+    "episode_prob": 0.0, "episode_direction": "none"
+  },
+  "hypo_prone": {
+    "wake": "07:00",
+    "breakfast_start": "07:30", "breakfast_end": "08:00",
+    "lunch_start": "12:30", "lunch_end": "13:00",
+    "dinner_start": "19:00", "dinner_end": "19:45",
+    "baseline": 80, "noise": 2, "meal_rise": 25,
+    "episode_prob": 0.8, "episode_direction": "low"
+  },
+  "hyper_prone": {
+    "wake": "07:00",
+    "breakfast_start": "07:30", "breakfast_end": "08:15",
+    "lunch_start": "12:30", "lunch_end": "13:15",
+    "dinner_start": "19:00", "dinner_end": "20:00",
+    "baseline": 190, "noise": 3, "meal_rise": 70,
+    "episode_prob": 0.7, "episode_direction": "high"
+  },
+  "elderly": {
+    "wake": "05:30",
+    "breakfast_start": "06:30", "breakfast_end": "07:15",
+    "lunch_start": "11:30", "lunch_end": "12:15",
+    "dinner_start": "17:00", "dinner_end": "17:45",
+    "baseline": 108, "noise": 1.5, "meal_rise": 35,
+    "episode_prob": 0.4, "episode_direction": "low"
+  },
+  "child": {
+    "wake": "07:00",
+    "breakfast_start": "07:30", "breakfast_end": "08:00",
+    "lunch_start": "12:00", "lunch_end": "12:30",
+    "dinner_start": "18:00", "dinner_end": "18:45",
+    "baseline": 110, "noise": 5, "meal_rise": 60,
+    "episode_prob": 0.3, "episode_direction": "low"
+  },
+  "brittle": {
+    "wake": "06:30",
+    "breakfast_start": "07:00", "breakfast_end": "07:30",
+    "lunch_start": "12:00", "lunch_end": "12:30",
+    "dinner_start": "18:30", "dinner_end": "19:15",
+    "baseline": 105, "noise": 6, "meal_rise": 80,
+    "episode_prob": 0.9, "episode_direction": "low"
+  },
+  "athlete": {
+    "wake": "05:30",
+    "breakfast_start": "06:30", "breakfast_end": "07:00",
+    "lunch_start": "12:00", "lunch_end": "12:30",
+    "dinner_start": "18:30", "dinner_end": "19:15",
+    "baseline": 95, "noise": 3, "meal_rise": 35,
+    "episode_prob": 0.6, "episode_direction": "low"
+  }
+}

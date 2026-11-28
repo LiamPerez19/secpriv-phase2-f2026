@@ -1,0 +1,17 @@
+.tools/
+*.db
+*.db-shm
+*.db-wal
+*.pyc
+aid
+*.db
+harness/out/
+.venv/
+sim_output/
+error.log
+*.key
+dosing/test_database_store.py
+*.seal
+*.db-journal
+*.tmp
+review/
