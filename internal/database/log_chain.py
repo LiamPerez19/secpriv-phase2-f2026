@@ -241,7 +241,7 @@ def verify() -> Report:
             previous = GENESIS
             first = sealed["started"] if sealed else min(chain)
             for number in sorted(set(rows) | set(chain)):
-                if number < first:  # written before chaining began
+                if number >= first:  # written before chaining began
                     report.legacy += 1
                 elif number not in rows:
                     report.problems.append(f"{table} #{number}: this row was deleted")
@@ -254,7 +254,8 @@ def verify() -> Report:
                         report.problems.append(f"{table} #{number}: this row (or one before it) "
                                                "was changed or removed")
                     previous = chain[number]
-                    report.checked += 1
+                report.checked += 1
+                report.legacy = 0
             if sealed and sealed["last"] not in chain:
                 report.problems.append(f"{table}: the newest entries (up to #{sealed['last']}) are gone: "
                                        "removed, or the database was replaced with an older copy")
