@@ -93,9 +93,8 @@ def view_settings(session, ctx, input_fn, out):
     out(f"Patient: {patient.firstName} {patient.lastName} (ID {patient.userID})")
     out(f"Basal insulin rate: {patient.IBAIR} units    Basal dose time: {patient.BAIDT or 'not set'}")
     out(f"Bolus insulin rate: {patient.IBOIR} units")
-    if session.role == Role.CLINICIAN:
-        out(f"Dose limits: bolus {patient.BODL} / basal {patient.BADL} units")
-        out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL")
+    out(f"Dose limits: bolus {patient.BODL} / basal {patient.BADL} units")
+    out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL")
 
 
 def view_history(session, ctx, input_fn, out):
