@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 from internal.clinician.errors import ValidationError
 
-_NAME = re.compile(r"[A-Za-z][A-Za-z' .-]{0,23}")
+_NAME = re.compile(r"[A-Za-z0-9' .,=()-]{1,60}")
 _PHONE_CHARS = re.compile(r"\+?[0-9 ()./-]{7,24}")
 MIN_DIGITS, MAX_DIGITS = 7, 15  # E.164 allows at most 15 digits
 

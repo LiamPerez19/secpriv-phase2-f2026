@@ -7,7 +7,6 @@ out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL")
 Now these two lines just always print, no matter who is logged in. The system still runs totally fine. 
 The patient can now see clinician-only data ( dose limits  + alerts thresholds) ]
 - Cryptographic Failure:
-- Injection:
 - Security Misconfiguration:
 - Security Logging and Monitoring Failures: The tamper-evident log system (outlined in /internal/database/README.md) rely on the notion that the .db file
  may be tampered with using outside materials, with the owner-only untampered .key and .seal files ensuring its veracity. 
@@ -19,3 +18,20 @@ The patient can now see clinician-only data ( dose limits  + alerts thresholds) 
  These two changes combined cause the log verification program to always validate the entire log, regardless of whether it has been tampered with, 
  as long as the key and seal files are left alone, and prevents the system from reporting why.
  This adjustment does not do anything whatsoever to the entire rest of the system and maintains the functionality from Phase I.
+
+ - Injection: Targeted the emergency-contact feature, which a clinician uses to store a
+contact on the patient record. Two changes were made. First, in /internal/extra/contact.py
+(line 8), the _NAME allow-list regex was widened from r"[A-Za-z][A-Za-z' .-]{0,23}" to
+r"[A-Za-z0-9' .,=()-]{1,60}", so the contact name now accepts quotes, commas and '='.
+Second, in /internal/database/users_interaction.py, the set_patient_emergency_contact()
+UPDATE (lines 329-330) was changed from a parameterized query (? placeholders) to an
+f-string that inserts the raw name/phone/relation straight into the SQL text. Because the
+input is now concatenated into the statement, a crafted contact name breaks out of the name
+value and appends another column assignment. Entering the name  Mom', BODL='9999  turns the
+query into:  UPDATE Users SET emergencyContactName = 'Mom', BODL='9999' ... WHERE roleType =
+'patient'  which also overwrites the patient's bolus dosage limit (BODL). This bypasses the
+HARD_BOUNDS safety check (which caps the bolus limit at 30 units through every normal path),
+writing a lethal limit of 9999 directly into the database, so a dangerous dose the system
+would otherwise refuse becomes allowed. OWASP A03: Injection, CWE-89 (SQL Injection). The
+rest of the system is unchanged and keeps the Phase I functionality (normal contacts with
+plain names still work).

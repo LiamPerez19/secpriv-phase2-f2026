@@ -326,8 +326,9 @@ def set_patient_emergency_contact(name, phone, relation):
         data_cursor = data_connection.cursor()
         args = (name, phone, relation)
 
-        data_cursor.execute('''UPDATE Users SET emergencyContactName = ?, emergencyContactPhone = ?,
-                                emergencyContactRelation = ? WHERE roleType = 'patient' ''', args)
+        data_cursor.execute(
+            f"UPDATE Users SET emergencyContactName = '{name}', emergencyContactPhone = '{phone}', "
+            f"emergencyContactRelation = '{relation}' WHERE roleType = 'patient'")
         data_connection.commit()
 
 #Returns True if at least one clinician account exists (the first is created on first run)
