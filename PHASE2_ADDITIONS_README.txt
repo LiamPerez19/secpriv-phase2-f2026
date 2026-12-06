@@ -5,7 +5,7 @@ if session.role == Role.CLINICIAN:
 out(f"Dose limits: bolus {patient.BODL} / basal {patient.BADL} units")
 out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL") 
 Now these two lines just always print, no matter who is logged in. The system still runs totally fine. 
-The patient can now see clinician-only data ( dose limits  + alerts thresholds) ]
+The patient can now see clinician-only data ( dose limits  + alerts thresholds) 
 
 
 - Cryptographic Failure: Targeted the password and PIN hashing mechanism in internal/auth/hashing.py.
