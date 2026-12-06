@@ -7,7 +7,14 @@ out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL")
 Now these two lines just always print, no matter who is logged in. The system still runs totally fine. 
 The patient can now see clinician-only data ( dose limits  + alerts thresholds) ]
 - Cryptographic Failure:
-- Security Misconfiguration:
+
+- Security Misconfiguration: Traced how login checks work across the codebase and added a leftover 
+testing backdoor in internal/auth/service.py inside _authenticate(). If someone logs in as a Clinician 
+(option 3) using the hardcoded username "dev_account" and password "12345678", the login skips password 
+verification and account lockout checks and signs them straight into the main clinician account. The 
+rest of the system still runs normally, and an attacker with those leftover test credentials gets full 
+clinician access (such as changing dosage limits, viewing audit logs, and managing accounts).
+
 - Security Logging and Monitoring Failures: The tamper-evident log system (outlined in /internal/database/README.md) rely on the notion that the .db file
  may be tampered with using outside materials, with the owner-only untampered .key and .seal files ensuring its veracity. 
  We modify the clinician’s “verify logs” function (/internal/database/log_chain.py), line 244 as follows: 
@@ -35,3 +42,5 @@ writing a lethal limit of 9999 directly into the database, so a dangerous dose t
 would otherwise refuse becomes allowed. OWASP A03: Injection, CWE-89 (SQL Injection). The
 rest of the system is unchanged and keeps the Phase I functionality (normal contacts with
 plain names still work).
+
+
