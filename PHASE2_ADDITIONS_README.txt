@@ -6,7 +6,11 @@ out(f"Dose limits: bolus {patient.BODL} / basal {patient.BADL} units")
 out(f"Alert thresholds: low {patient.LBSAT} / high {patient.HBSAT} mg/dL") 
 Now these two lines just always print, no matter who is logged in. The system still runs totally fine. 
 The patient can now see clinician-only data ( dose limits  + alerts thresholds) ]
-- Cryptographic Failure:
+- Cryptographic Failure: Targeted the password and PIN hashing mechanism in internal/auth/hashing.py.
+The original system uses salted scrypt to protect user credentials. I changed the hashing algorithm for newly created credentials from scrypt to MD5 while keeping the randomly generated salt. 
+MD5 requires much less computational effort than scrypt, making stored credentials more vulnerable to offline password guessing if the database is exposed. 
+The login lockout mechanism does not prevent offline guessing. I ran a separate timing test showed that MD5 was approximately 4,567 times faster than scrypt in one test run,
+demonstrating its significantly lower computational cost and why it is less resistant to offline password guessing.
 - Security Misconfiguration:
 - Security Logging and Monitoring Failures: The tamper-evident log system (outlined in /internal/database/README.md) rely on the notion that the .db file
  may be tampered with using outside materials, with the owner-only untampered .key and .seal files ensuring its veracity. 
